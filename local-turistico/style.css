@@ -1,0 +1,530 @@
+/* ==========================================================
+   Variáveis e reset
+   ========================================================== */
+:root {
+  --cor-primaria: #0e7c86;      /* verde-mar */
+  --cor-primaria-escura: #0a5961;
+  --cor-destaque: #f4a261;      /* areia/pôr do sol */
+  --cor-texto: #1f2933;
+  --cor-texto-suave: #52606d;
+  --cor-fundo: #ffffff;
+  --cor-fundo-alt: #f3f8f8;
+  --sombra: 0 10px 30px rgba(15, 40, 50, 0.12);
+  --raio: 16px;
+  --fonte-titulo: "Playfair Display", Georgia, serif;
+  --fonte-texto: "Inter", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.2;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: 0 auto;
+}
+
+/* ==========================================================
+   Botões
+   ========================================================== */
+.botao {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: var(--cor-destaque);
+  color: #1f2933;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(244, 162, 97, 0.45);
+}
+
+.botao--claro {
+  background: #fff;
+  color: var(--cor-primaria-escura);
+}
+
+/* ==========================================================
+   Cabeçalho
+   ========================================================== */
+.cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  background: rgba(10, 40, 45, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.cabecalho__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.logo span {
+  color: var(--cor-destaque);
+}
+
+.menu {
+  display: flex;
+  gap: 32px;
+}
+
+.menu a {
+  color: #fff;
+  font-weight: 500;
+  position: relative;
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--cor-destaque);
+  transition: width 0.25s;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+/* ==========================================================
+   Hero
+   ========================================================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background:
+    linear-gradient(120deg, rgba(5, 40, 50, 0.85) 0%, rgba(5, 40, 50, 0.35) 70%),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/FernandoDeNoronhaPraiaSancho.jpg?width=1920") center / cover no-repeat,
+    var(--cor-primaria-escura);
+}
+
+.hero__conteudo {
+  max-width: 1120px;
+  padding-top: 72px;
+}
+
+.hero__etiqueta {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 640px;
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  margin-bottom: 24px;
+}
+
+.hero h1 em {
+  color: var(--cor-destaque);
+  font-style: normal;
+}
+
+.hero__texto {
+  max-width: 520px;
+  font-size: 1.15rem;
+  margin-bottom: 36px;
+  opacity: 0.9;
+}
+
+/* ==========================================================
+   Números
+   ========================================================== */
+.numeros {
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: 40px 0;
+}
+
+.numeros__grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+
+.numero strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 2.25rem;
+}
+
+.numero span {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* ==========================================================
+   Seções genéricas
+   ========================================================== */
+.secao {
+  padding: 96px 0;
+}
+
+.secao--alternativa {
+  background: var(--cor-fundo-alt);
+}
+
+.secao__cabecalho {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.secao__etiqueta {
+  color: var(--cor-primaria);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.secao h2 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+}
+
+/* ==========================================================
+   Cards de destinos
+   ========================================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card__imagem {
+  height: 220px;
+  overflow: hidden;
+  background: var(--cor-primaria);
+}
+
+.card__imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.card:hover .card__imagem img {
+  transform: scale(1.08);
+}
+
+.card__corpo {
+  padding: 24px;
+}
+
+.card__local {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cor-primaria);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  margin: 8px 0 12px;
+}
+
+.card p {
+  color: var(--cor-texto-suave);
+}
+
+/* ==========================================================
+   Experiências
+   ========================================================== */
+.experiencias {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.experiencias__imagem {
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  background: var(--cor-primaria);
+}
+
+.experiencias__imagem img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+}
+
+.experiencias__texto h2 {
+  margin-bottom: 16px;
+}
+
+.experiencias__texto > p {
+  color: var(--cor-texto-suave);
+  margin-bottom: 24px;
+}
+
+.lista-experiencias li {
+  padding: 16px 0 16px 20px;
+  border-left: 3px solid var(--cor-destaque);
+  margin-bottom: 16px;
+}
+
+.lista-experiencias h3 {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.lista-experiencias p {
+  color: var(--cor-texto-suave);
+}
+
+/* ==========================================================
+   Galeria
+   ========================================================== */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 220px;
+  gap: 16px;
+}
+
+.galeria__item {
+  position: relative;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: var(--cor-primaria);
+}
+
+.galeria__item--grande {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.galeria__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.galeria__item:hover img {
+  transform: scale(1.06);
+}
+
+.galeria__item figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 32px 16px 12px;
+  color: #fff;
+  font-weight: 500;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+/* ==========================================================
+   Dicas
+   ========================================================== */
+.dicas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.dica {
+  background: #fff;
+  padding: 32px;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.dica__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--cor-fundo-alt);
+  font-size: 1.6rem;
+}
+
+.dica h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.dica p {
+  color: var(--cor-texto-suave);
+}
+
+/* ==========================================================
+   Chamada final
+   ========================================================== */
+.chamada {
+  padding: 96px 0;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-primaria-escura) 100%);
+}
+
+.chamada h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-bottom: 12px;
+}
+
+.chamada p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 32px;
+}
+
+/* ==========================================================
+   Rodapé
+   ========================================================== */
+.rodape {
+  background: #0b1f24;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 48px 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.rodape__conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rodape__creditos {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* ==========================================================
+   Responsividade
+   ========================================================== */
+@media (max-width: 900px) {
+  .cards,
+  .dicas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .experiencias {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .experiencias__imagem img {
+    height: 320px;
+  }
+
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .numeros__grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .menu {
+    display: none;
+  }
+
+  .cabecalho__conteudo {
+    justify-content: center;
+  }
+
+  .cards,
+  .dicas {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria__item--grande {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .secao {
+    padding: 64px 0;
+  }
+}
